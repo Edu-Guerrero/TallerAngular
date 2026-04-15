@@ -1,0 +1,41 @@
+div {
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+}
+
+.married {
+  background-color: #d4edda; // verde suave
+  border-left: 5px solid #28a745;
+}
+
+.divorced {
+  background-color: #f8d7da; // rojo suave
+  border-left: 5px solid #dc3545;
+}
+
+.single {
+  background-color: #fff3cd; // amarillo suave
+  border-left: 5px solid #ffc107;
+}
+
+.widowed {
+  background-color: #e2e3f3; /* violeta/gris suave */
+  border-left: 5px solid #6f42c1; /* morado */
+}
+
+.favorite {
+  border: 2px solid gold;
+  box-shadow: 0 0 10px gold;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  cursor: crosshair;
+  font-weight: 600;
+  font-size: 14px;
+  background-color: burlywood;
+  color: black;
+}

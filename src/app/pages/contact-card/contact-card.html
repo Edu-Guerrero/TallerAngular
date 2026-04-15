@@ -1,0 +1,18 @@
+<div [ngClass]="{
+    'married': contact.estado === 'Casado', 
+    'divorced': contact.estado === 'Divorciado', 
+    'single': contact.estado === 'Soltero',
+    'widowed': contact.estado === 'Viudo',
+    'favorite': contact.favorito === true
+    }">
+    <h3>Contact For {{ contact.name }}</h3>
+    <ul>
+        <li><p><strong>Nombre:</strong> {{ contact.name }}</p></li>
+        <li><p><strong>Email:</strong> {{ contact.email | emailMaskingPipe }}</p></li>
+        <li><p><strong>Estado:</strong> {{ contact.estado }}</p></li>
+        <li><p><strong>Dirección:</strong> {{ contact.direccion }}</p></li>
+        <li><p><strong>Teléfono:</strong> {{ contact.telefono }}</p></li>
+        <li><p [ngStyle]="{'font-size.px': contact.edad/1.5}"><strong>Edad:</strong> {{ contact.edad }}</p></li>
+    </ul>
+    <button (click)="toggleFavorite()">{{ contact.favorito ? 'Eliminar de favoritos' : 'Agregar a favoritos' }}</button>
+</div>

@@ -1,0 +1,9 @@
+<h1>Contact List Page</h1>
+
+<div *ngIf="contacts.length === 0">
+    <p>La lista de contactos está vacia :(</p>
+</div>
+
+<div *ngFor="let contact of contacts">
+    <app-contact-card [contact]="contact"></app-contact-card>
+</div>
