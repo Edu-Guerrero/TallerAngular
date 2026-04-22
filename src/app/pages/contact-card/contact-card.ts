@@ -11,8 +11,14 @@ import { EmailMaskingPipePipe } from '../../pipes/email-masking-pipe-pipe';
 export class ContactCard {
   @Input() contact: any;
   @Output() iclick: EventEmitter<boolean> = new EventEmitter();
+  @Output() viewDetail: EventEmitter<any> = new EventEmitter();
 
   toggleFavorite() {
     this.contact.favorito = !this.contact.favorito
   }
+
+  viewDetails() {
+    this.viewDetail.emit(this.contact);
+  }
+
 }

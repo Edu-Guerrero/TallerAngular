@@ -15,4 +15,5 @@
         <li><p [ngStyle]="{'font-size.px': contact.edad/1.5}"><strong>Edad:</strong> {{ contact.edad }}</p></li>
     </ul>
     <button (click)="toggleFavorite()">{{ contact.favorito ? 'Eliminar de favoritos' : 'Agregar a favoritos' }}</button>
+    <button class="btn-ver-detalle" (click)="viewDetails()">Ver detalles del contacto</button>
 </div>

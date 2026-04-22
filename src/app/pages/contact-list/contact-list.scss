@@ -1,0 +1,54 @@
+.contact-list-wrapper {
+  max-width: 1000px;
+  margin: 40px auto 0 auto;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px 0 #d6e0ed44;
+  padding: 2.5rem 2rem 2rem 2rem;
+  h1 {
+    font-size: 2rem;
+    color: #1d3557;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  hr {
+    border: none;
+    border-top: 2px solid #e4e5e8;
+    margin: 1rem 0 2rem 0;
+  }
+}
+
+.contact-list-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center;
+  align-items: stretch;
+}
+
+.lista-vacia {
+  text-align: center;
+  color: #666;
+  font-size: 1.15rem;
+  padding: 2rem 0;
+}
+
+.detalle-wrapper {
+  margin: 3rem auto 0 auto;
+  max-width: 520px;
+  padding: 1.5rem;
+  background: #f3f5fa;
+  border-radius: 10px;
+  box-shadow: 0 4px 18px 0 #437ed855;
+  .detalle-favorito {
+    text-align: center;
+    color: #ffd600;
+    font-weight: bold;
+    font-size: 1.15rem;
+  }
+  .detalle-no-favorito {
+    text-align: center;
+    color: black;
+    font-size: 1.1rem;
+  }
+}

@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ContactCard } from '../contact-card/contact-card';
 import { CommonModule } from '@angular/common';
+import { ContactDetail } from "../contact-detail/contact-detail";
 
 interface Contact {
   name: string;
@@ -14,7 +15,7 @@ interface Contact {
 
 @Component({
   selector: 'app-contact-list',
-  imports: [ContactCard, CommonModule],
+  imports: [ContactCard, CommonModule, ContactDetail],
   templateUrl: './contact-list.html',
   styleUrl: './contact-list.scss',
 })
@@ -66,4 +67,14 @@ export class ContactList {
       favorito: false
     }
   ];
+  selectedContact: Contact | null = null;
+
+  setSelectedContact(contact: Contact) {
+    this.selectedContact = contact;
+  }
+
+  emptySelectedContact() {
+    this.selectedContact = null;
+  }
+
 }

@@ -1,0 +1,12 @@
+<div class="contact-detail-card">
+  <h2>Detalles del Contacto</h2>
+  <div class="contact-info">
+    <p><strong>Nombre:</strong> <span>{{ contact.name }}</span></p>
+    <p><strong>Email:</strong> <span>{{ contact.email }}</span></p>
+    <p><strong>Estado:</strong> <span>{{ contact.estado }}</span></p>
+    <p><strong>Dirección:</strong> <span>{{ contact.direccion }}</span></p>
+    <p><strong>Teléfono:</strong> <span>{{ contact.telefono }}</span></p>
+    <p><strong>Edad:</strong> <span>{{ contact.edad }}</span></p>
+  </div>
+  <button (click)="closeDetails()" class="btn-cerrar">Cerrar detalle</button>
+</div>
