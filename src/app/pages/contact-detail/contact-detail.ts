@@ -11,7 +11,7 @@ export class ContactDetail {
   @Input() contact: any;
   @Output() closeDetail: EventEmitter<void> = new EventEmitter();
 
-  closeDetails() {
+  closeDetails() : void {
     this.closeDetail.emit();
   }
 }

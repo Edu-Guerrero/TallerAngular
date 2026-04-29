@@ -233,3 +233,65 @@ export class EmailMaskingPipePipe implements PipeTransform {
 - Consulta el enunciado de la Tarea en el archivo `Tarea1.md` y `Tarea2.md`.
 
 ---
+
+# Tarea 3 – Servicios, Inyección de Dependencias y Signals en Angular 17+
+
+## 🎯 Objetivo
+
+Modernizar la gestión de contactos creando un **servicio standalone** con Signals, usando la inyección Angular 17+ (`inject()`), y haciendo la aplicación completamente reactiva y desacoplada. Toda la presentación y lógica se basan en signals y directivas modernas.
+
+---
+
+## 📦 Arquitectura implementada
+
+### 1. Servicio Standalone – `contacts.service.ts`
+
+- **Estado centralizado** usando `signal<Contact[]>` para la lista de contactos.
+- **Reactividad avanzada** mediante:
+  - `computed()` para derivados (total de contactos, total de favoritos).
+  - `effect()` para loguear cambios y posibles side-effects.
+- **Métodos principales:**
+  - `getContacts(): Signal<Contact[]>`
+  - `addContact(newContact: Contact): void`
+  - `updateContact(updatedContact: Contact): void`
+  - `setSelectedContact(contact: Contact): void`
+  - `clearSelectedContact(): void`
+  - `getSelectedContact(): Signal<Contact|null>`
+- **Buen tipado y encapsulamiento** (solo lectura fuera del servicio).
+
+---
+
+### 2. Componente Principal – `contact-list`
+
+- Obtiene todos los datos y signals desde el servicio con `inject()`.
+- Muestra la lista dinámicamente con signals.
+- Renderiza la cantidad total de contactos y de favoritos con signals computados.
+- Usa directivas modernas `@for`, `@if`, `@switch` para lógica estructural clara y eficiente.
+- Botón “Agregar elemento” que invoca el servicio, demostrando reactividad total.
+- Detalle de contacto mostrado usando un signal para la selección.
+- El array estático original solo se mantiene por compatibilidad, pero toda la UI se alimenta del servicio.
+
+---
+
+### 3. Componentes hijos y eventos
+
+- Los cambios de favorito se emiten del componente hijo al padre; el padre actualiza el servicio, siguiendo el patrón inmutable.
+- Sin mutaciones directas sobre el objeto en el hijo; todo cambio pasa por el servicio para activar signals.
+
+---
+
+### 4. Buenas Prácticas y Mejoras
+
+- Código preparado para ampliaciones futuras (edición, borrado, persistencia local/backend).
+- Logging de cambios activo mediante `effect()`.
+- Ejemplo listo para demostraciones de arquitectura reactiva Angular 17+.
+
+---
+
+## ✨ Reactividad en acción
+
+- La UI se actualiza de manera automática ante cualquier acción: agregar, modificar o seleccionar contactos.
+- El total de contactos y favoritos siempre reflejan el estado real de la lista.
+- El flujo es íntegramente reactivo; toda la lógica se basa en signals y estado centralizado.
+
+---

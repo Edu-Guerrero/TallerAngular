@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject, Signal } from '@angular/core';
 import { ContactCard } from '../contact-card/contact-card';
 import { CommonModule } from '@angular/common';
 import { ContactDetail } from "../contact-detail/contact-detail";
+import { ContactsService } from '../../service/contacts.service';
 
-interface Contact {
+export interface Contact {
   name: string;
   email: string;
   estado: string;
@@ -67,14 +68,38 @@ export class ContactList {
       favorito: false
     }
   ];
-  selectedContact: Contact | null = null;
 
-  setSelectedContact(contact: Contact) {
-    this.selectedContact = contact;
+  private readonly contactsSignal : ContactsService = inject(ContactsService);
+
+  contactsList : Signal<Contact[]> = this.contactsSignal.getContacts();
+  selectedContact : Signal<Contact | null> = this.contactsSignal.getSelectedContact();
+  totalContacts : Signal<number> = this.contactsSignal.totalContacst;
+  totalFavorites : Signal<number> = this.contactsSignal.totalFavorite;
+
+  setSelectedContact(contact: Contact) : void {
+    this.contactsSignal.selectContact(contact);
   }
 
-  emptySelectedContact() {
-    this.selectedContact = null;
+  emptySelectedContact() : void {
+    this.contactsSignal.clearSelectedContact();
+  }
+
+  addNewContact() : void {
+    this.contactsSignal.addContact(
+      {
+      name: 'Nuevo Contacto',
+      email: `nuevo${Date.now()}@email.com`,
+      estado: 'Soltero',
+      direccion: 'Calle 456, Ciudad 2',
+      telefono: '2222-3333',
+      edad: 45,
+      favorito: false
+    }
+    )
+  }
+
+  toggleFavorite(updatedContact : Contact) : void {
+    this.contactsSignal.updateContact(updatedContact);
   }
 
 }

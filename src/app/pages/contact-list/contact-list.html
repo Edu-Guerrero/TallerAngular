@@ -1,16 +1,24 @@
-@if (!selectedContact) {
+@if (!selectedContact()) {
   <div class="contact-list-wrapper">
     <h1>Contact List</h1>
     <hr>
-    @if (contacts.length === 0) {
+    <button (click)="addNewContact()">Agregar un nuevo contacto</button>
+    <hr>
+    @if (contactsList().length === 0) {
       <div class="lista-vacia">
         <p>La lista de contactos está vacía</p>
       </div>
     }
     @else {
+      <p><strong>Total de contactos:</strong> {{ totalContacts() }}</p>
+      <p><strong>Total de contactos favoritos:</strong> {{ totalFavorites() }}</p>
       <div class="contact-list-grid">
-        @for (contact of contacts; track contact.email) {
-          <app-contact-card [contact]="contact" (viewDetail)="setSelectedContact($event)"></app-contact-card>
+        @for (contact of contactsList(); track contact.email) {
+            <app-contact-card 
+              [contact]="contact" 
+              (viewDetail)="setSelectedContact($event)"
+              (iclickFavorite)="toggleFavorite($event)">
+            </app-contact-card>
         }
       </div>
     }
@@ -19,7 +27,7 @@
 
 @else {
   <div class="detalle-wrapper">
-    @switch (selectedContact.favorito) {
+    @switch (selectedContact()?.favorito) {
       @case (true) {
         <p class="detalle-favorito">Este usuario está guardado como <strong>favorito</strong></p>
       }
@@ -27,6 +35,9 @@
         <p class="detalle-no-favorito">Este usuario no está guardado como favorito</p>
       }
     }
-    <app-contact-detail [contact]="selectedContact" (closeDetail)="emptySelectedContact()"> </app-contact-detail>
+    <app-contact-detail 
+      [contact]="selectedContact()" 
+      (closeDetail)="emptySelectedContact()"> 
+    </app-contact-detail>
   </div>
 }
